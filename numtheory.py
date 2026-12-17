@@ -118,6 +118,9 @@ def factor_trial(n: int) -> tuple[int, int]:
     Gerçek RSA'da n yüzlerce basamaklıdır ve bu yöntem imkânsız hâle gelir;
     RSA'nın güvenliği tam olarak buna dayanır.
     """
+    if n < 4:
+        # 0, 1, 2, 3 iki çarpana (her ikisi > 1) ayrılamaz; eskiden "1 asal" hatası veriyordu
+        raise ValueError(f"{n} iki çarpana ayrılamaz (n >= 4 olmalı)")
     if n % 2 == 0:
         return 2, n // 2
     d = 3

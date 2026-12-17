@@ -109,3 +109,10 @@ def test_n_den_buyuk_blok_reddedilir():
         rsa.encrypt([public[0]], public)              # M = n olamaz
     with pytest.raises(ValueError):
         rsa.sign([7041115], private)                  # "HELP" > n
+
+
+def test_factor_trial_kucuk_ve_asal():
+    assert nt.factor_trial(35161421) == (5351, 6571)
+    for n in (1, 2, 3, 97):
+        with pytest.raises(ValueError):
+            nt.factor_trial(n)
