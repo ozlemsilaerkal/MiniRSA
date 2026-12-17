@@ -59,6 +59,11 @@ def mod_pow(b: int, e: int, m: int) -> int:
     (b, b², b⁴, b⁸, ...) ve e'nin o bitindeki değer 1 ise sonuca çarparız.
     Her çarpımdan sonra mod m aldığımız için sayılar hiç büyümez.
     """
+    if e < 0:
+        # Negatif üs ters gerektirir; döngü hiç çalışmaz ve yanlışlıkla 1 dönerdi
+        raise ValueError("üs negatif olamaz")
+    if m < 1:
+        raise ValueError("modül pozitif olmalı")
     if m == 1:
         return 0
     sonuc = 1

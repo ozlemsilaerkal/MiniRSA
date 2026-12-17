@@ -69,6 +69,11 @@ def test_elle_hesapladigimiz_ornek():
     assert nt.mod_pow(5, 13, 7) == 5
 
 
+def test_mod_pow_negatif_us_hata():
+    with pytest.raises(ValueError):
+        nt.mod_pow(3, -1, 7)
+
+
 def test_d_kere_e_bir_verir():
     # Teori: d*e ≡ 1 (mod (p-1)(q-1))
     p, q, e = 41243, 94559, 65537
