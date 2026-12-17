@@ -70,7 +70,11 @@ def weak_key(d: dict):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="data", help="data folder (default: data)")
-    data = json.loads((Path(ap.parse_args().data) / "rsa_data.json").read_text())
+    dosya = Path(ap.parse_args().data) / "rsa_data.json"
+    if not dosya.is_file():
+        ap.error(f"{dosya} bulunamadı. rsa_data.json içeren klasörü --data ile verin, "
+                 f"ör. python main.py --data data")
+    data = json.loads(dosya.read_text(encoding="utf-8"))
     task("Key generation", keys, data)
     task("Decrypt the ciphertext in the data", decrypt_given, data)
     task("Theory check: decryption returns every message", roundtrip, data)
