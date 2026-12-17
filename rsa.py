@@ -56,9 +56,17 @@ def decode(blocks: list[int]) -> str:
     return text.rstrip(" ")
 
 
+def _blok_kontrol(blocks: list[int], n: int) -> None:
+    """RSA sadece 0 <= M < n için doğru çalışır; daha büyük blok sessizce bozulur."""
+    for m in blocks:
+        if not 0 <= m < n:
+            raise ValueError(f"blok {m} aralık dışında: 0 <= M < n = {n} olmalı")
+
+
 def encrypt(blocks: list[int], public_key: tuple[int, int]) -> list[int]:
     """Her M bloğu için C = M^e mod n."""
     n, e = public_key
+    _blok_kontrol(blocks, n)
     return [nt.mod_pow(m, e, n) for m in blocks]
 
 
@@ -74,6 +82,7 @@ def sign(blocks: list[int], private_key: tuple[int, int]) -> list[int]:
     d'yi sadece biz bildiğimiz için bu imzayı sadece biz üretebiliriz.
     """
     n, d = private_key
+    _blok_kontrol(blocks, n)
     return [nt.mod_pow(m, d, n) for m in blocks]
 
 

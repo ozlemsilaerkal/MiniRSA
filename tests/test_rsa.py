@@ -101,3 +101,11 @@ def test_zayif_anahtar_kirilir():
     cipher = rsa.encrypt([123456], public)
     p, q, d, blocks = rsa.break_weak_key(n, e, cipher)
     assert p * q == n and d == private[1] and blocks == [123456]
+
+
+def test_n_den_buyuk_blok_reddedilir():
+    public, private = rsa.make_keys(1009, 1013, 17)   # n = 1022117
+    with pytest.raises(ValueError):
+        rsa.encrypt([public[0]], public)              # M = n olamaz
+    with pytest.raises(ValueError):
+        rsa.sign([7041115], private)                  # "HELP" > n
